@@ -208,6 +208,30 @@ transaction {
 }
 ```
 
+## MatchBox
+
+MatchBox, the BoxLang native runtime, has a built-in MariaDB driver. You do not install this module there: a datasource with `driver: "mariadb"` just works.
+
+It reads the same datasource settings as this module (`host`, `port`, `database`, `username`, `password`, `maxConnections`), with the same defaults (host `localhost`, port `3306`) and the same errors (`The database property is required for the MariaDB JDBC Driver`).
+
+MatchBox talks to the server directly and has no JDBC, so two things differ:
+
+- `custom` JDBC URL parameters are ignored.
+- `protocol` (`failover`, `loadbalance`, `replication`, `sequential`) is refused with an error, because client side balancing and failover are features of the JDBC driver. Connect to one server or put a proxy in front.
+
+```javascript
+// Application.bx, the same on BoxLang and MatchBox
+this.datasources[ "myDB" ] = {
+    "driver"  : "mariadb",
+    "host"    : "localhost",
+    "database": "mydb",
+    "username": "root",
+    "password": "secret"
+};
+```
+
+See the [MatchBox documentation](https://matchbox.ortusbooks.com) for `matchbox.toml` datasources and the BoxLang compatible cache (`JDBCStore`) that can use one.
+
 ## Development
 
 ### Prerequisites

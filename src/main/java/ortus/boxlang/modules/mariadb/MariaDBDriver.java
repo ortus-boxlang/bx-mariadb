@@ -71,7 +71,7 @@ public class MariaDBDriver extends GenericJDBCDriver {
 		super();
 		this.name					= new Key( "Mariadb" );
 		this.type					= DatabaseDriverType.MARIADB;
-		// org.apache.derby.jdbc.ClientDriver For client connections
+		// The MariaDB Connector/J driver class
 		this.driverClassName		= "org.mariadb.jdbc.Driver";
 		this.defaultDelimiter		= "&";
 		this.defaultCustomParams	= DEFAULT_CUSTOM_PARAMS;
